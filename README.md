@@ -1,12 +1,17 @@
 # Herdr dashboard demo
 
-A dashboard mod for the [Herdr](https://herdr.dev) desktop app. It shows what a native dashboard can do, with no HTML involved. There are two parts: a service-health board that opens as a tab, and a small monitor in a floating window. All of the data is made up. It describes a fictional `checkout-api` service, and the screen says SAMPLE DATA.
+A service-health dashboard for [Herdr](https://herdr.dev), in two versions that tell the same story:
+
+- **Desktop app:** a native mod (`mods/dash-demo`) with no HTML involved. The board opens as a tab, and a small monitor opens in a floating window.
+- **Terminal:** a Python program (`terminal/`) for any terminal pane, including Herdr's terminal app. The board fills the pane, and a small monitor fits in a narrow pane beside it.
+
+All of the data is made up. It describes a fictional `checkout-api` service, and the screen says SAMPLE DATA.
 
 ![The board's Overview page](preview.png)
 
-**No desktop app?** [`terminal/`](terminal/) has the same board as a Python program for any terminal pane, Herdr's terminal app included: `python3 terminal/dashboard.py`. It needs nothing beyond Python 3.8.
-
 ## Install
+
+### Desktop app
 
 1. Copy the `mods/dash-demo` folder into your Herdr folder's `mods` folder: `~/.config/herdr-app/mods/dash-demo`.
 2. Herdr loads it right away, with no restart. Open the command palette and run either of these:
@@ -15,6 +20,21 @@ A dashboard mod for the [Herdr](https://herdr.dev) desktop app. It shows what a 
 3. Optional: run `herdr-app check ~/.config/herdr-app/mods/dash-demo` to confirm it loads.
 
 It was built and tested on Herdr 0.1.21 on macOS with the dark theme. The light theme has its own colors but hasn't been checked on screen.
+
+### Terminal
+
+You need Python 3.8 or newer. Nothing else gets installed. It runs on macOS and Linux.
+
+```sh
+git clone https://github.com/listeningGlass/herdr-dashboard-demo
+cd herdr-dashboard-demo/terminal
+python3 dashboard.py             # the full board
+python3 dashboard.py --monitor   # the small monitor, for a narrow pane
+```
+
+Press `?` for the keys and `q` to quit. The board and the monitor share one Acknowledge, so you can run them side by side in two panes. The [terminal README](terminal/README.md) covers the keys, the options and how it's drawn.
+
+![The terminal version's Overview page](terminal/screenshots/overview.png)
 
 ## What's in it
 
@@ -26,7 +46,7 @@ The sample data tells one story, so every chart has something to show:
   - a planned database maintenance window;
   - a short email outage.
 
-The board has five pages:
+The board has the same five pages in both versions:
 
 | Page | What it shows |
 |---|---|
@@ -36,7 +56,7 @@ The board has five pages:
 | Reliability | A burn-rate alert matrix, a process behavior chart (is today a real change or noise?), a dependency state timeline, a waffle chart of the last 100 deploys, a calendar heatmap and a dot plot |
 | Chart guide | Every chart form used, when to use it and where it comes from, plus the rules below and the sources |
 
-Each card names its chart type in its corner; hover the name to see when to use it. "Chart names: off" hides these labels.
+Each card names its chart type in its corner. In the desktop app, hover the name to see when to use it, and "Chart names: off" hides these labels. In the terminal, the arrow keys read values where the desktop uses hover, and `c` hides the names.
 
 The floating monitor carries:
 - the current alert, with an Acknowledge button;
@@ -106,9 +126,12 @@ Refresh on a timer with `cx.timer.every()`. Keep slow work out of `render`.
 | `mods/dash-demo/data.js` | The made-up model and its cache |
 | `mods/dash-demo/guide.js` | The chart forms, when to use each, and the sources |
 | `RECIPE.md` | A brief for rebuilding it from scratch |
-| `terminal/` | The same board for a terminal: `python3 terminal/dashboard.py` (see its README) |
+| `terminal/dashboard.py` | The terminal version: run it with `python3` (the other `.py` files beside it are its parts) |
+| `terminal/README.md` | The terminal version's keys, options and how it's built |
 
 ## Screenshots
+
+### Desktop app
 
 ![Latency page](screenshots/latency.png)
 ![Capacity page](screenshots/capacity.png)
@@ -117,3 +140,12 @@ Refresh on a timer with `cx.timer.every()`. Keep slow work out of `render`.
 ![Calendar heatmap and dot plot](screenshots/calendar-and-dot-plot.png)
 
 <img src="screenshots/monitor.png" alt="The floating monitor" width="300">
+
+### Terminal
+
+These are rendered from the program's own output.
+
+![Terminal: Latency page](terminal/screenshots/latency.png)
+![Terminal: Reliability page](terminal/screenshots/reliability.png)
+
+<img src="terminal/screenshots/monitor.png" alt="The terminal monitor" width="300">
