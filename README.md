@@ -4,6 +4,8 @@ A dashboard mod for the [Herdr](https://herdr.dev) desktop app. It shows what a 
 
 ![The board's Overview page](preview.png)
 
+**No desktop app?** [`terminal/`](terminal/) has the same board as a Python program for any terminal pane, Herdr's terminal app included: `python3 terminal/dashboard.py`. It needs nothing beyond Python 3.8.
+
 ## Install
 
 1. Copy the `mods/dash-demo` folder into your Herdr folder's `mods` folder: `~/.config/herdr-app/mods/dash-demo`.
@@ -104,6 +106,7 @@ Refresh on a timer with `cx.timer.every()`. Keep slow work out of `render`.
 | `mods/dash-demo/data.js` | The made-up model and its cache |
 | `mods/dash-demo/guide.js` | The chart forms, when to use each, and the sources |
 | `RECIPE.md` | A brief for rebuilding it from scratch |
+| `terminal/` | The same board for a terminal: `python3 terminal/dashboard.py` (see its README) |
 
 ## Screenshots
 
