@@ -1,0 +1,9 @@
+{
+  "place": "none",
+  "title": "Dashboard demo",
+  "overlay": { "kind": "window", "key": "dash-demo-monitor", "width": 384 },
+  "palette": [
+    { "title": "Dashboard demo: service board", "command": "tab.new", "args": { "mod": "dash-demo", "name": "Dashboard demo", "props": { "view": "board" } }, "words": "dashboard chart demo sample board" },
+    { "title": "Dashboard demo: floating monitor", "command": "mod.open", "args": { "name": "dash-demo" }, "words": "dashboard monitor floating window sample" }
+  ]
+}
